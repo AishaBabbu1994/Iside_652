@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #1c1a1d;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(241, 236, 225, 0.035) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+::selection {
+  background-color: #e1552b;
+  color: #1c1a1d;
+}
+
+/* Barra de progreso tipo "temple" (metal enfriándose) */
+.temple-bar {
+  background: linear-gradient(90deg, #ff7a42, #e1552b 40%, #8a3a22 70%, #57525a);
+  background-size: 200% 100%;
+  animation: templeMove 1.8s linear infinite;
+}
+@keyframes templeMove {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #ff7a42;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+textarea::-webkit-scrollbar,
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+}
+textarea::-webkit-scrollbar-thumb,
+.scroll-thin::-webkit-scrollbar-thumb {
+  background-color: #57525a;
+  border-radius: 999px;
+}
